@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="aula.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:auth="clr-namespace:aula.Features.Auth"
+    xmlns:dash="clr-namespace:aula.Features.Dashboard"
+    xmlns:tracks="clr-namespace:aula.Features.Tracks"
+    xmlns:prog="clr-namespace:aula.Features.Progress"
+    xmlns:assess="clr-namespace:aula.Features.Assessment"
+    xmlns:profile="clr-namespace:aula.Features.Profile"
+    xmlns:about="clr-namespace:aula.Features.About"
+    Title="SkillUpPlus 2030+"
+    FlyoutBehavior="Flyout">
+
+    <Shell.FlyoutHeader>
+        <Grid Padding="20,30,20,22">
+            <Grid.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#0F766E" Offset="0.0" />
+                    <GradientStop Color="#115E59" Offset="1.0" />
+                </LinearGradientBrush>
+            </Grid.Background>
+            <VerticalStackLayout Spacing="4">
+                <Label Text="SkillUpPlus 2030+"
+                       FontSize="22"
+                       FontFamily="OpenSansSemibold"
+                       TextColor="White" />
+                <Label Text="Requalificação Digital • ODS 4, 8, 9 e 10"
+                       FontSize="12"
+                       TextColor="#CCFBF1" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <Shell.FlyoutFooter>
+        <Border Margin="14"
+                Padding="12,8"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 12"
+                Stroke="{AppThemeBinding Light={StaticResource CardBorderLight}, Dark={StaticResource CardBorderDark}}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource CardLight}, Dark={StaticResource CardDark}}">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Label Text="Modo Escuro"
+                       FontFamily="OpenSansSemibold"
+                       VerticalOptions="Center" />
+                <Switch x:Name="FlyoutDarkModeSwitch"
+                        Grid.Column="1"
+                        Toggled="OnFlyoutDarkModeToggled"
+                        VerticalOptions="Center" />
+            </Grid>
+        </Border>
+    </Shell.FlyoutFooter>
+
+    <!-- Tela de Login (oculta no Menu Lateral) -->
+    <ShellContent
+        Route="login"
+        FlyoutItemIsVisible="False"
+        ContentTemplate="{DataTemplate auth:AuthLoginPage}" />
+
+    <!-- 1. Menu Lateral (Flyout) + 2. Navegação por Abas (Tabs) -->
+    <FlyoutItem Title="Painel SkillUp" Route="app">
+        <Tab Title="Início" Route="dashboard">
+            <ShellContent
+                Title="Início"
+                ContentTemplate="{DataTemplate dash:DashboardPage}"
+                Route="dashboardPage" />
+        </Tab>
+
+        <Tab Title="Trilhas" Route="tracks">
+            <ShellContent
+                Title="Trilhas e Cursos"
+                ContentTemplate="{DataTemplate tracks:TracksCatalogPage}"
+                Route="tracksPage" />
+        </Tab>
+
+        <Tab Title="Progresso" Route="timeline">
+            <ShellContent
+                Title="Meu Progresso"
+                ContentTemplate="{DataTemplate prog:LearningTimelinePage}"
+                Route="timelinePage" />
+        </Tab>
+    </FlyoutItem>
+
+    <FlyoutItem Title="Autoavaliação" Route="assessment">
+        <ShellContent
+            Title="Autoavaliação"
+            ContentTemplate="{DataTemplate assess:CompetencyCheckPage}"
+            Route="assessmentPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Meu Perfil" Route="profile">
+        <ShellContent
+            Title="Meu Perfil"
+            ContentTemplate="{DataTemplate profile:AccountProfilePage}"
+            Route="profilePage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Sobre &amp; ODS" Route="about">
+        <ShellContent
+            Title="Sobre &amp; ODS"
+            ContentTemplate="{DataTemplate about:ProjectAboutPage}"
+            Route="aboutPage" />
+    </FlyoutItem>
+
+    <MenuItem Text="Sair da Conta" Clicked="OnLogoutMenuClicked" />
+
+</Shell>

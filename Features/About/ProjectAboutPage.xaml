@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="aula.Features.About.ProjectAboutPage"
+             Title="Sobre &amp; ODS">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="18"
+                             MaximumWidthRequest="860"
+                             HorizontalOptions="Fill">
+
+            <Border StrokeThickness="0"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="24">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#0F766E" Offset="0.0" />
+                        <GradientStop Color="#115E59" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="SkillUpPlus 2030+"
+                           FontSize="26"
+                           FontFamily="OpenSansSemibold"
+                           TextColor="White" />
+                    <Label Text="O Futuro do Trabalho e a Requalificação Digital com .NET MAUI (A3 — 2026.2)."
+                           TextColor="#CCFBF1" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Author Card -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Dados Acadêmicos" Style="{StaticResource SectionTitle}" />
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="14" RowSpacing="8">
+                        <Label Text="Aluno" Style="{StaticResource MutedLabel}" />
+                        <Label Grid.Column="1" Text="Vinicius Mattera" FontFamily="OpenSansSemibold" HorizontalTextAlignment="End" />
+
+                        <Label Grid.Row="1" Text="Curso" Style="{StaticResource MutedLabel}" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="Desenvolvimento de Software Multiplataforma (DSM)" FontFamily="OpenSansSemibold" HorizontalTextAlignment="End" />
+
+                        <Label Grid.Row="2" Text="Disciplina" Style="{StaticResource MutedLabel}" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="Programação para Dispositivos Móveis I" FontFamily="OpenSansSemibold" HorizontalTextAlignment="End" />
+
+                        <Label Grid.Row="3" Text="Arquitetura" Style="{StaticResource MutedLabel}" />
+                        <Label Grid.Row="3" Grid.Column="1" Text="Clean Modular + Repository + OOP (IFormContract)" FontFamily="OpenSansSemibold" HorizontalTextAlignment="End" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- UN SDGs -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Conexão com os ODS da ONU" Style="{StaticResource SectionTitle}" />
+                    <Label Text="• ODS 4 – Educação de Qualidade: democratiza o acesso à capacitação tecnológica." Style="{StaticResource MutedLabel}" />
+                    <Label Text="• ODS 8 – Trabalho Decente e Crescimento Econômico: fomenta empregabilidade e requalificação." Style="{StaticResource MutedLabel}" />
+                    <Label Text="• ODS 9 – Indústria, Inovação e Infraestrutura: incentiva tecnologias acessíveis e sustentáveis." Style="{StaticResource MutedLabel}" />
+                    <Label Text="• ODS 10 – Redução das Desigualdades: promove inclusão digital produtiva." Style="{StaticResource MutedLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="← Voltar ao Início"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnBackClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

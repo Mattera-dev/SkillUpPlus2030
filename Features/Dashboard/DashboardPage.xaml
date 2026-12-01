@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:domain="clr-namespace:aula.Domain"
+             x:Class="aula.Features.Dashboard.DashboardPage"
+             Title="Início">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="18"
+                             MaximumWidthRequest="960"
+                             HorizontalOptions="Fill">
+
+            <!-- Personalized Emerald Hero -->
+            <Border StrokeThickness="0"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="22">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#0F766E" Offset="0.0" />
+                        <GradientStop Color="#0D9488" Offset="0.55" />
+                        <GradientStop Color="#115E59" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="2">
+                            <Label x:Name="GreetingLabel"
+                                   Text="Olá, Estudante!"
+                                   FontSize="24"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White" />
+                            <Label x:Name="InterestSubtitleLabel"
+                                   Text="Área foco: Inteligência Artificial"
+                                   FontSize="13"
+                                   TextColor="#CCFBF1" />
+                        </VerticalStackLayout>
+
+                        <Border Grid.Column="1"
+                                StrokeThickness="0"
+                                StrokeShape="RoundRectangle 14"
+                                Padding="12,6"
+                                BackgroundColor="#33FFFFFF"
+                                VerticalOptions="Start">
+                            <Label x:Name="XpBadgeLabel"
+                                   Text="0 XP"
+                                   FontSize="13"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="#FEF3C7" />
+                        </Border>
+                    </Grid>
+
+                    <!-- Overall Progress Bar -->
+                    <VerticalStackLayout Spacing="6">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Text="Progresso geral nas trilhas"
+                                   FontSize="12"
+                                   TextColor="#CCFBF1" />
+                            <Label x:Name="OverallPercentLabel"
+                                   Grid.Column="1"
+                                   Text="0%"
+                                   FontSize="12"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White" />
+                        </Grid>
+                        <ProgressBar x:Name="OverallProgressBar"
+                                     Progress="0"
+                                     ProgressColor="#FDE68A"
+                                     BackgroundColor="#33FFFFFF" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,4,0,0">
+                        <Button Text="Explorar Trilhas"
+                                BackgroundColor="White"
+                                TextColor="#0F766E"
+                                Clicked="OnGoToTracksClicked" />
+                        <Button Grid.Column="1"
+                                Text="Autoavaliação"
+                                BackgroundColor="#33FFFFFF"
+                                TextColor="White"
+                                BorderColor="#66FFFFFF"
+                                BorderWidth="1"
+                                Clicked="OnGoToAssessmentClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Active Enrollments -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout>
+                            <Label Text="Em Andamento" Style="{StaticResource SectionTitle}" />
+                            <Label Text="Continue de onde parou" Style="{StaticResource MutedLabel}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1"
+                                Text="Linha do Tempo"
+                                Style="{StaticResource SecondaryButton}"
+                                Clicked="OnGoToProgressClicked" />
+                    </Grid>
+
+                    <Label x:Name="NoEnrollmentsLabel"
+                           Text="Você ainda não iniciou nenhuma trilha. Escolha uma recomendação abaixo para começar!"
+                           Style="{StaticResource MutedLabel}"
+                           IsVisible="False" />
+
+                    <VerticalStackLayout x:Name="ActiveEnrollmentsList"
+                                         Spacing="10"
+                                         BindableLayout.ItemsSource="{Binding ActiveEnrollments}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="domain:EnrollmentRecord">
+                                <Border StrokeShape="RoundRectangle 14"
+                                        Padding="14"
+                                        Stroke="{AppThemeBinding Light={StaticResource CardBorderLight}, Dark={StaticResource CardBorderDark}}"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource InputBgLight}, Dark={StaticResource InputBgDark}}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnEnrollmentTapped"
+                                                              CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <VerticalStackLayout Spacing="6">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding TrackTitle}"
+                                                   FontFamily="OpenSansSemibold"
+                                                   FontSize="15" />
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding StatusLabel}"
+                                                   FontSize="12"
+                                                   FontFamily="OpenSansSemibold"
+                                                   TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                        </Grid>
+                                        <Label Text="{Binding ModulesSummary}"
+                                               Style="{StaticResource MutedLabel}" />
+                                        <ProgressBar Progress="{Binding ProgressFraction}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Recommended Tracks -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Recomendadas para Você" Style="{StaticResource SectionTitle}" />
+                    <Label Text="Selecionadas com base na sua área de interesse" Style="{StaticResource MutedLabel}" />
+
+                    <VerticalStackLayout x:Name="RecommendedList"
+                                         Spacing="10"
+                                         BindableLayout.ItemsSource="{Binding RecommendedTracks}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="domain:LearningTrack">
+                                <Border StrokeShape="RoundRectangle 14"
+                                        Padding="14"
+                                        Stroke="{AppThemeBinding Light={StaticResource CardBorderLight}, Dark={StaticResource CardBorderDark}}"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource InputBgLight}, Dark={StaticResource InputBgDark}}">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnTrackTapped"
+                                                              CommandParameter="{Binding .}" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="46,*,Auto" ColumnSpacing="12">
+                                        <Border WidthRequest="46"
+                                                HeightRequest="46"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 14"
+                                                BackgroundColor="{Binding AccentColor}"
+                                                VerticalOptions="Center">
+                                            <Label Text="{Binding IconGlyph}"
+                                                   FontSize="20"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center" />
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                            <Label Text="{Binding Title}"
+                                                   FontFamily="OpenSansSemibold"
+                                                   FontSize="15" />
+                                            <Label Text="{Binding MetaLine}"
+                                                   Style="{StaticResource MutedLabel}" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="2"
+                                               Text="›"
+                                               FontSize="24"
+                                               Style="{StaticResource MutedLabel}"
+                                               VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

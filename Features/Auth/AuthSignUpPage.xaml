@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="aula.Features.Auth.AuthSignUpPage"
+             Shell.FlyoutBehavior="Disabled"
+             Title="Criar Conta">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="16"
+                             MaximumWidthRequest="520"
+                             HorizontalOptions="Fill">
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Cadastro SkillUpPlus 2030+"
+                           Style="{StaticResource SectionTitle}" />
+                    <Label Text="Crie seu perfil para salvar seu progresso, linha do tempo de estudos e recomendações."
+                           Style="{StaticResource MutedLabel}" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Nome completo" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry x:Name="FullNameEntry" Placeholder="Ex: Vinicius Mattera" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="E-mail" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry x:Name="EmailEntry" Keyboard="Email" Placeholder="seu@email.com" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Senha" FontFamily="OpenSansSemibold" FontSize="13" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry x:Name="PasswordEntry" IsPassword="True" Placeholder="Mín. 4 caracteres" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Confirmar senha" FontFamily="OpenSansSemibold" FontSize="13" />
+                            <Border Style="{StaticResource InputBorder}">
+                                <Entry x:Name="ConfirmPasswordEntry" IsPassword="True" Placeholder="Repita a senha" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Área de interesse principal" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Picker x:Name="InterestPicker" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Meta profissional (opcional)" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry x:Name="GoalEntry" Placeholder="Ex: Atuar com IA e desenvolvimento mobile" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,4,0,0">
+                        <Button Text="Cadastrar e Entrar" Clicked="OnRegisterClicked" />
+                        <Button Grid.Column="1"
+                                Text="Limpar"
+                                Style="{StaticResource SecondaryButton}"
+                                Clicked="OnClearClicked" />
+                    </Grid>
+
+                    <Button Text="← Voltar para Login"
+                            Style="{StaticResource SecondaryButton}"
+                            Clicked="OnBackClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:domain="clr-namespace:aula.Domain"
+             x:Class="aula.Features.Tracks.TrackDetailPage"
+             Title="Detalhes da Trilha">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="18"
+                             MaximumWidthRequest="860"
+                             HorizontalOptions="Fill">
+
+            <!-- Track Hero -->
+            <Border x:Name="HeroBorder"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="22"
+                    BackgroundColor="{StaticResource Primary}">
+                <VerticalStackLayout Spacing="8">
+                    <HorizontalStackLayout Spacing="8">
+                        <Label x:Name="IconLabel" FontSize="26" VerticalOptions="Center" />
+                        <Border StrokeThickness="0"
+                                StrokeShape="RoundRectangle 12"
+                                Padding="10,4"
+                                BackgroundColor="#33FFFFFF"
+                                VerticalOptions="Center">
+                            <Label x:Name="OdsBadgeLabel"
+                                   FontSize="11"
+                                   FontFamily="OpenSansSemibold"
+                                   TextColor="White" />
+                        </Border>
+                    </HorizontalStackLayout>
+
+                    <Label x:Name="TitleLabel"
+                           FontSize="22"
+                           FontFamily="OpenSansSemibold"
+                           TextColor="White" />
+                    <Label x:Name="MetaLabel"
+                           FontSize="13"
+                           TextColor="#CCFBF1" />
+                    <Label x:Name="DescriptionLabel"
+                           FontSize="14"
+                           TextColor="White" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Track Progress Card -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Seu Avanço nesta Trilha" Style="{StaticResource SectionTitle}" />
+                        <Label x:Name="ProgressPercentLabel"
+                               Grid.Column="1"
+                               Text="0%"
+                               FontFamily="OpenSansSemibold"
+                               TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                    </Grid>
+                    <ProgressBar x:Name="TrackProgressBar" Progress="0" />
+                    <Label x:Name="EnrollmentStatusLabel" Style="{StaticResource MutedLabel}" />
+                    <Button x:Name="ActionButton"
+                            Text="Inscrever-se na Trilha"
+                            Clicked="OnActionClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Modules List -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Módulos da Trilha" Style="{StaticResource SectionTitle}" />
+
+                    <VerticalStackLayout Spacing="10"
+                                         BindableLayout.ItemsSource="{Binding Modules}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="domain:TrackModule">
+                                <Border StrokeShape="RoundRectangle 12"
+                                        Padding="12"
+                                        Stroke="{AppThemeBinding Light={StaticResource CardBorderLight}, Dark={StaticResource CardBorderDark}}"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource InputBgLight}, Dark={StaticResource InputBgDark}}">
+                                    <Grid ColumnDefinitions="34,*" ColumnSpacing="12">
+                                        <Border WidthRequest="34"
+                                                HeightRequest="34"
+                                                StrokeThickness="0"
+                                                StrokeShape="RoundRectangle 17"
+                                                BackgroundColor="{Binding StatusColor}"
+                                                VerticalOptions="Center">
+                                            <Label Text="{Binding StatusIcon}"
+                                                   TextColor="White"
+                                                   FontFamily="OpenSansSemibold"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center" />
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                            <Label Text="{Binding Title}" FontFamily="OpenSansSemibold" />
+                                            <Label Text="{Binding Summary}" Style="{StaticResource MutedLabel}" />
+                                            <Label Text="{Binding Duration}" FontSize="11" Style="{StaticResource MutedLabel}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="← Voltar"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnBackClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

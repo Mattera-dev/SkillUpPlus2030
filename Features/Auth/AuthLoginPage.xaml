@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="aula.Features.Auth.AuthLoginPage"
+             Shell.NavBarIsVisible="False"
+             Shell.FlyoutBehavior="Disabled"
+             Title="Entrar">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24"
+                             Spacing="20"
+                             VerticalOptions="Center"
+                             MaximumWidthRequest="460"
+                             HorizontalOptions="Fill">
+
+            <!-- Brand Banner -->
+            <Border StrokeThickness="0"
+                    StrokeShape="RoundRectangle 22"
+                    Padding="24">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#0F766E" Offset="0.0" />
+                        <GradientStop Color="#0D9488" Offset="0.6" />
+                        <GradientStop Color="#115E59" Offset="1.0" />
+                    </LinearGradientBrush>
+                </Border.Background>
+                <VerticalStackLayout Spacing="8">
+                    <Border StrokeThickness="0"
+                            StrokeShape="RoundRectangle 16"
+                            Padding="10,4"
+                            HorizontalOptions="Start"
+                            BackgroundColor="#33FFFFFF">
+                        <Label Text="ODS 4 • ODS 8 • ODS 9 • ODS 10"
+                               FontSize="11"
+                               FontFamily="OpenSansSemibold"
+                               TextColor="White" />
+                    </Border>
+                    <Label Text="SkillUpPlus 2030+"
+                           FontSize="28"
+                           FontFamily="OpenSansSemibold"
+                           TextColor="White" />
+                    <Label Text="Requalificação digital contínua e trilhas gamificadas para o futuro do trabalho."
+                           FontSize="14"
+                           TextColor="#CCFBF1" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Login Form -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="14">
+                    <Label Text="Acesse sua conta"
+                           Style="{StaticResource SectionTitle}" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="E-mail" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry x:Name="EmailEntry"
+                                   Keyboard="Email"
+                                   Placeholder="ex: aluno@skillup.com" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Senha" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry x:Name="PasswordEntry"
+                                   IsPassword="True"
+                                   Placeholder="Sua senha" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Button x:Name="LoginButton"
+                            Text="Entrar na Plataforma"
+                            Clicked="OnLoginClicked" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button Text="Criar Conta"
+                                Style="{StaticResource SecondaryButton}"
+                                Clicked="OnGoToSignUpClicked" />
+                        <Button Grid.Column="1"
+                                Text="Usar Conta Teste"
+                                Style="{StaticResource SecondaryButton}"
+                                Clicked="OnFillDemoAccountClicked" />
+                    </Grid>
+
+                    <Label Text="Conta teste pré-cadastrada: aluno@skillup.com / 123456"
+                           Style="{StaticResource MutedLabel}"
+                           HorizontalTextAlignment="Center"
+                           FontSize="12" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

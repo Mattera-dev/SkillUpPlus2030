@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:domain="clr-namespace:aula.Domain"
+             x:Class="aula.Features.Tracks.TracksCatalogPage"
+             Title="Trilhas e Cursos">
+
+    <Grid RowDefinitions="Auto,*"
+          Padding="20"
+          RowSpacing="14"
+          MaximumWidthRequest="960"
+          HorizontalOptions="Fill">
+
+        <!-- Filter Card -->
+        <Border Grid.Row="0" Style="{StaticResource CardBorder}" Padding="16">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Explorar Trilhas 2030+" Style="{StaticResource SectionTitle}" />
+
+                <Border Style="{StaticResource InputBorder}" Padding="4,0">
+                    <SearchBar x:Name="TrackSearchBar"
+                               Placeholder="Buscar por IA, dados, ESG, liderança..."
+                               TextChanged="OnFilterChanged"
+                               SearchButtonPressed="OnApplyFilterClicked" />
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Área" FontFamily="OpenSansSemibold" FontSize="12" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Picker x:Name="AreaPicker" SelectedIndexChanged="OnFilterChanged" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="Nível" FontFamily="OpenSansSemibold" FontSize="12" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Picker x:Name="LevelPicker" SelectedIndexChanged="OnFilterChanged" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                    <Label x:Name="CountLabel"
+                           Style="{StaticResource MutedLabel}"
+                           VerticalOptions="Center" />
+                    <Button Grid.Column="1"
+                            Text="Limpar Filtros"
+                            Style="{StaticResource SecondaryButton}"
+                            Clicked="OnClearClicked" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Tracks List -->
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding FilteredTracks}"
+                        SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Border Style="{StaticResource CardBorder}" VerticalOptions="Start">
+                    <Label Text="Nenhuma trilha encontrada com os filtros atuais."
+                           Style="{StaticResource MutedLabel}"
+                           HorizontalTextAlignment="Center" />
+                </Border>
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="domain:LearningTrack">
+                    <Border Margin="0,0,0,12"
+                            Style="{StaticResource CardBorder}"
+                            Padding="16"
+                            Loaded="OnTrackCardLoaded">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnTrackTapped"
+                                                  CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+
+                        <Grid ColumnDefinitions="52,*,Auto" ColumnSpacing="14">
+                            <Border WidthRequest="52"
+                                    HeightRequest="52"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 16"
+                                    BackgroundColor="{Binding AccentColor}"
+                                    VerticalOptions="Start">
+                                <Label Text="{Binding IconGlyph}"
+                                       FontSize="22"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center" />
+                            </Border>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="{Binding Title}"
+                                       FontFamily="OpenSansSemibold"
+                                       FontSize="16" />
+                                <Label Text="{Binding ShortDescription}"
+                                       Style="{StaticResource MutedLabel}"
+                                       MaxLines="2"
+                                       LineBreakMode="TailTruncation" />
+                                <Label Text="{Binding MetaLine}"
+                                       FontSize="12"
+                                       FontFamily="OpenSansSemibold"
+                                       TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                <Label Text="{Binding OdsTag}"
+                                       FontSize="11"
+                                       Style="{StaticResource MutedLabel}" />
+                            </VerticalStackLayout>
+
+                            <Label Grid.Column="2"
+                                   Text="›"
+                                   FontSize="26"
+                                   Style="{StaticResource MutedLabel}"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

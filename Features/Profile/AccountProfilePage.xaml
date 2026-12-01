@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="aula.Features.Profile.AccountProfilePage"
+             Title="Meu Perfil">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="18"
+                             MaximumWidthRequest="860"
+                             HorizontalOptions="Fill">
+
+            <!-- Profile Header -->
+            <Border Style="{StaticResource CardBorder}">
+                <HorizontalStackLayout Spacing="14">
+                    <Border WidthRequest="58"
+                            HeightRequest="58"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 29"
+                            BackgroundColor="{StaticResource Primary}"
+                            VerticalOptions="Center">
+                        <Label x:Name="AvatarInitialsLabel"
+                               Text="VM"
+                               TextColor="White"
+                               FontSize="20"
+                               FontFamily="OpenSansSemibold"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+                    <VerticalStackLayout VerticalOptions="Center" Spacing="2">
+                        <Label x:Name="ProfileNameHeader" FontSize="20" FontFamily="OpenSansSemibold" />
+                        <Label x:Name="ProfileEmailHeader" Style="{StaticResource MutedLabel}" />
+                    </VerticalStackLayout>
+                </HorizontalStackLayout>
+            </Border>
+
+            <!-- Edit Form -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Dados da Conta" Style="{StaticResource SectionTitle}" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Nome completo" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry x:Name="FullNameEntry" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Área de interesse" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Picker x:Name="InterestPicker" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Meta profissional" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Entry x:Name="GoalEntry" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Button Text="Salvar Perfil" Clicked="OnSaveClicked" />
+                        <Button Grid.Column="1"
+                                Text="Limpar"
+                                Style="{StaticResource SecondaryButton}"
+                                Clicked="OnClearClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Appearance -->
+            <Border Style="{StaticResource CardBorder}">
+                <Grid ColumnDefinitions="*,Auto">
+                    <VerticalStackLayout VerticalOptions="Center">
+                        <Label Text="Modo Escuro (Dark Mode)" FontFamily="OpenSansSemibold" />
+                        <Label Text="Altera o tema visual do aplicativo" Style="{StaticResource MutedLabel}" />
+                    </VerticalStackLayout>
+                    <Switch x:Name="DarkModeSwitch"
+                            Grid.Column="1"
+                            Toggled="OnDarkModeToggled"
+                            VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="← Voltar ao Início"
+                        Style="{StaticResource SecondaryButton}"
+                        Clicked="OnBackClicked" />
+                <Button Grid.Column="1"
+                        Text="Sair da Conta"
+                        BackgroundColor="{StaticResource Danger}"
+                        TextColor="White"
+                        Clicked="OnLogoutClicked" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

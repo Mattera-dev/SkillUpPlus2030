@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:domain="clr-namespace:aula.Domain"
+             x:Class="aula.Features.Assessment.CompetencyCheckPage"
+             Title="Autoavaliação">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="18"
+                             MaximumWidthRequest="860"
+                             HorizontalOptions="Fill">
+
+            <!-- Assessment Form -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Autoavaliação de Competências 2030+" Style="{StaticResource SectionTitle}" />
+                    <Label Text="Avalie seu nível atual (1 a 5) para gerar recomendações personalizadas de requalificação."
+                           Style="{StaticResource MutedLabel}" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Área de foco desejada" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Border Style="{StaticResource InputBorder}">
+                            <Picker x:Name="FocusAreaPicker" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Fluência Digital e Tecnologia" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Label x:Name="DigitalValueLabel" Grid.Column="1" Text="3 / 5" />
+                    </Grid>
+                    <Slider x:Name="DigitalSlider" Minimum="1" Maximum="5" Value="3" ValueChanged="OnSliderChanged" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Uso Prático de Inteligência Artificial" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Label x:Name="AiValueLabel" Grid.Column="1" Text="3 / 5" />
+                    </Grid>
+                    <Slider x:Name="AiSlider" Minimum="1" Maximum="5" Value="3" ValueChanged="OnSliderChanged" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Comunicação e Soft Skills" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Label x:Name="SoftValueLabel" Grid.Column="1" Text="3 / 5" />
+                    </Grid>
+                    <Slider x:Name="SoftSlider" Minimum="1" Maximum="5" Value="3" ValueChanged="OnSliderChanged" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Sustentabilidade e Cultura ESG" FontFamily="OpenSansSemibold" FontSize="13" />
+                        <Label x:Name="EsgValueLabel" Grid.Column="1" Text="3 / 5" />
+                    </Grid>
+                    <Slider x:Name="EsgSlider" Minimum="1" Maximum="5" Value="3" ValueChanged="OnSliderChanged" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,6,0,0">
+                        <Button Text="Salvar e Gerar Recomendação" Clicked="OnSaveAssessmentClicked" />
+                        <Button Grid.Column="1"
+                                Text="Limpar"
+                                Style="{StaticResource SecondaryButton}"
+                                Clicked="OnClearClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- History Card -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Histórico de Autoavaliações" Style="{StaticResource SectionTitle}" />
+
+                    <Label x:Name="EmptyHistoryLabel"
+                           Text="Nenhuma autoavaliação registrada ainda."
+                           Style="{StaticResource MutedLabel}"
+                           IsVisible="False" />
+
+                    <VerticalStackLayout Spacing="10"
+                                         BindableLayout.ItemsSource="{Binding History}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="domain:SkillAssessment">
+                                <Border StrokeShape="RoundRectangle 12"
+                                        Padding="14"
+                                        Stroke="{AppThemeBinding Light={StaticResource CardBorderLight}, Dark={StaticResource CardBorderDark}}"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource InputBgLight}, Dark={StaticResource InputBgDark}}">
+                                    <VerticalStackLayout Spacing="4">
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding FocusArea}" FontFamily="OpenSansSemibold" />
+                                            <Label Grid.Column="1"
+                                                   Text="{Binding FormattedScore}"
+                                                   FontFamily="OpenSansSemibold"
+                                                   TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource PrimaryDark}}" />
+                                        </Grid>
+                                        <Label Text="{Binding RecommendationSummary}" Style="{StaticResource MutedLabel}" />
+                                        <Label Text="{Binding FormattedDate}" FontSize="11" Style="{StaticResource MutedLabel}" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="← Voltar ao Início"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="OnBackClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
